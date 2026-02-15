@@ -29,6 +29,7 @@
 				</MenuItem>
 				<MenuItem Header="Geometry &amp; Site">
 					<MenuItem Header="Angle Calculator" Click="AngleCalculator_Click"/>
+					<MenuItem Header="Trim Angle Calculator" Click="TrimAngleCalculator_Click"/>
 					<MenuItem Header="Survey Calculator" Click="SurveyCalculator_Click"/>
 					<MenuItem Header="Grading/Slope Calculator" Click="GradingCalculator_Click"/>
 				</MenuItem>
@@ -68,6 +69,7 @@
 					</MenuItem>
 					<MenuItem Header="Geometry &amp; Site">
 						<MenuItem Header="Help: Angle Calculator" Click="HelpAngle_Click"/>
+						<MenuItem Header="Help: Trim Angle Calculator" Click="HelpTrimAngle_Click"/>
 						<MenuItem Header="Help: Survey Calculator" Click="HelpSurvey_Click"/>
 						<MenuItem Header="Help: Grading/Slope Calculator" Click="HelpGrading_Click"/>
 					</MenuItem>

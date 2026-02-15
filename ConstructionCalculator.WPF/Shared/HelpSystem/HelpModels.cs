@@ -59,5 +59,6 @@ public enum CalculatorKind
     HVAC,
     Plumbing,
     Electrical,
-    Flooring
+    Flooring,
+    TrimAngle
 }

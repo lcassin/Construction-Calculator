@@ -79,6 +79,10 @@ namespace ConstructionCalculator
             areaCalcMenuItem.Click += (s, e) => ShowAreaCalculator();
             toolsMenu.DropDownItems.Add(areaCalcMenuItem);
             
+            ToolStripMenuItem trimAngleCalcMenuItem = new("Trim Angle Calculator");
+            trimAngleCalcMenuItem.Click += (s, e) => ShowTrimAngleCalculator();
+            toolsMenu.DropDownItems.Add(trimAngleCalcMenuItem);
+            
             toolsMenu.DropDownItems.Add(new ToolStripSeparator());
             
             ToolStripMenuItem themeMenu = new("Theme");
@@ -953,6 +957,15 @@ namespace ConstructionCalculator
             using (var areaCalc = new AreaCalculatorForm())
             {
                 areaCalc.ShowDialog(this);
+				BeginInvoke(new Action(ApplyButtonColors));
+			}
+        }
+
+        private void ShowTrimAngleCalculator()
+        {
+            using (var trimAngleCalc = new TrimAngleCalculatorForm())
+            {
+                trimAngleCalc.ShowDialog(this);
 				BeginInvoke(new Action(ApplyButtonColors));
 			}
         }

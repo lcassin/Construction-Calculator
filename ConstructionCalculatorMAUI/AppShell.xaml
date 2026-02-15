@@ -30,6 +30,11 @@
             Route="AngleCalculator" />
         
         <ShellContent
+            Title="Trim Angle Calculator"
+            ContentTemplate="{DataTemplate pages:TrimAngleCalculatorPage}"
+            Route="TrimAngleCalculator" />
+        
+        <ShellContent
             Title="Stair Calculator"
             ContentTemplate="{DataTemplate pages:StairCalculatorPage}"
             Route="StairCalculator" />

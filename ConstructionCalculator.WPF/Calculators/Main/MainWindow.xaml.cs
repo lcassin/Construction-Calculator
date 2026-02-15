@@ -14,6 +14,7 @@ using ConstructionCalculator.WPF.Calculators.Construction.Electrical;
 using ConstructionCalculator.WPF.Calculators.Geometry.Area;
 using ConstructionCalculator.WPF.Calculators.Geometry.Angle;
 using ConstructionCalculator.WPF.Calculators.Geometry.Roofing;
+using ConstructionCalculator.WPF.Calculators.Geometry.TrimAngle;
 using ConstructionCalculator.WPF.Calculators.Materials.Paint;
 using ConstructionCalculator.WPF.Calculators.Materials.BoardFeet;
 using ConstructionCalculator.WPF.Calculators.Materials.Flooring;
@@ -760,6 +761,12 @@ public partial class MainWindow : Window
         angleCalculator.Show();
     }
 
+    private void TrimAngleCalculator_Click(object sender, RoutedEventArgs e)
+    {
+        var trimAngleCalculator = new TrimAngleCalculatorWindow { Owner = this };
+        trimAngleCalculator.Show();
+    }
+
     private void StairCalculator_Click(object sender, RoutedEventArgs e)
     {
         var stairCalculator = new StairCalculatorWindow { Owner = this };
@@ -916,6 +923,12 @@ public partial class MainWindow : Window
     private void HelpAngle_Click(object sender, RoutedEventArgs e)
     {
         var helpWindow = new HelpWindow(CalculatorKind.Angle) { Owner = this };
+        helpWindow.Show();
+    }
+
+    private void HelpTrimAngle_Click(object sender, RoutedEventArgs e)
+    {
+        var helpWindow = new HelpWindow(CalculatorKind.TrimAngle) { Owner = this };
         helpWindow.Show();
     }
 
