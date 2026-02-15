@@ -15,6 +15,7 @@ using ConstructionCalculator.WPF.Calculators.Construction.Electrical;
 using ConstructionCalculator.WPF.Calculators.Geometry.Area;
 using ConstructionCalculator.WPF.Calculators.Geometry.Angle;
 using ConstructionCalculator.WPF.Calculators.Geometry.Roofing;
+using ConstructionCalculator.WPF.Calculators.Geometry.TrimAngle;
 using ConstructionCalculator.WPF.Calculators.Materials.Paint;
 using ConstructionCalculator.WPF.Calculators.Materials.BoardFeet;
 using ConstructionCalculator.WPF.Calculators.Materials.Flooring;
@@ -86,6 +87,16 @@ public partial class CalculatorLauncherWindow : Window
                 Icon = "⛰",
                 HelpKind = CalculatorKind.Grading,
                 OpenAction = () => new GradingCalculatorWindow { Owner = Application.Current.MainWindow }.Show()
+            },
+            new CalculatorDescriptor
+            {
+                Name = "Trim Angle Calculator",
+                Category = "Geometry & Site",
+                Description = "Calculate compound miter saw angles for crown molding, baseboards, and casing",
+                Icon = "📐",
+                IconFontFamily = "Segoe UI Emoji",
+                HelpKind = CalculatorKind.TrimAngle,
+                OpenAction = () => new TrimAngleCalculatorWindow { Owner = Application.Current.MainWindow }.Show()
             },
             
             new CalculatorDescriptor

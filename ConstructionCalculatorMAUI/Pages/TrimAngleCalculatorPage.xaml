@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ConstructionCalculatorMAUI.Pages.TrimAngleCalculatorPage"
+             Title="Trim Angle Calculator">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Compound Miter Saw Angles"
+                   FontSize="16"
+                   FontAttributes="Bold" />
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Trim Type:" FontSize="14" />
+                <Picker x:Name="TrimTypePicker" FontSize="14"
+                        SelectedIndexChanged="TrimTypePicker_SelectedIndexChanged">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Crown Molding (flat ceiling)</x:String>
+                            <x:String>Crown Molding (vaulted ceiling)</x:String>
+                            <x:String>Baseboard / Chair Rail</x:String>
+                            <x:String>Casing / Door Trim</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <VerticalStackLayout x:Name="SpringAnglePanel" Spacing="5">
+                    <Label Text="Spring Angle:" FontSize="14" />
+                    <Picker x:Name="SpringAnglePicker" FontSize="14">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>38 (standard 52/38)</x:String>
+                                <x:String>45 (45/45)</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </VerticalStackLayout>
+
+                <Label Text="Corner Angle (degrees):" FontSize="14" />
+                <Entry x:Name="CornerAngleEntry"
+                       Text="90"
+                       Keyboard="Numeric"
+                       FontSize="14" />
+
+                <Label Text="Corner Type:" FontSize="14" />
+                <Picker x:Name="CornerTypePicker" FontSize="14">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Inside Corner</x:String>
+                            <x:String>Outside Corner</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <VerticalStackLayout x:Name="VaultAnglePanel" Spacing="5" IsVisible="False">
+                    <Label Text="Vault Angle (degrees from horizontal):" FontSize="14" />
+                    <Entry x:Name="VaultAngleEntry"
+                           Text="33.7"
+                           Keyboard="Numeric"
+                           FontSize="14" />
+                    <Label Text="Common: 4/12=18.4, 6/12=26.6, 8/12=33.7, 12/12=45"
+                           FontSize="10"
+                           TextColor="{DynamicResource SecondaryTextColor}" />
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout Spacing="10" Margin="0,10,0,0">
+                    <Button Text="Calculate"
+                            Clicked="OnCalculateClicked"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            BackgroundColor="{DynamicResource OperatorButtonColor}"
+                            TextColor="#000000"
+                            HorizontalOptions="FillAndExpand" />
+                    <Button Text="Clear"
+                            Clicked="OnClearClicked"
+                            FontSize="14"
+                            HorizontalOptions="FillAndExpand" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <Border Stroke="{DynamicResource TextColor}"
+                    StrokeThickness="1"
+                    BackgroundColor="{DynamicResource DisplayBackgroundColor}"
+                    Padding="10"
+                    Margin="0,10,0,0">
+                <ScrollView HeightRequest="300">
+                    <Label x:Name="ResultLabel"
+                           Text=""
+                           FontFamily="Courier"
+                           FontSize="12"
+                           LineBreakMode="WordWrap" />
+                </ScrollView>
+            </Border>
+
+            <Label Text="Quick Reference"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   Margin="0,20,0,0" />
+
+            <Border Stroke="{DynamicResource TextColor}"
+                    StrokeThickness="1"
+                    BackgroundColor="{DynamicResource DisplayBackgroundColor}"
+                    Padding="10"
+                    Margin="0,0,0,20">
+                <Label FontFamily="Courier" FontSize="11"
+                       Text="Crown 38 spring, 90 corner:&#10;  Miter: 31.62  Bevel: 33.86&#10;&#10;Crown 45 spring, 90 corner:&#10;  Miter: 35.26  Bevel: 30.00&#10;&#10;Baseboard 90 corner:&#10;  Miter: 45.00  Bevel: 0.00&#10;&#10;Vault pitches:&#10;  4/12 = 18.4   6/12 = 26.6&#10;  8/12 = 33.7  12/12 = 45.0" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

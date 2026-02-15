@@ -26,6 +26,7 @@ public static class HelpContentProvider
             CalculatorKind.Plumbing => GetPlumbingCalculatorHelp(),
             CalculatorKind.Electrical => GetElectricalCalculatorHelp(),
             CalculatorKind.Flooring => GetFlooringCalculatorHelp(),
+            CalculatorKind.TrimAngle => GetTrimAngleCalculatorHelp(),
             _ => new HelpTopic { Title = "Help", Summary = "No help available for this calculator." }
         };
     }
@@ -633,6 +634,52 @@ public static class HelpContentProvider
                 "Cost calculation: Total Material Needed × Cost per Sq Ft",
                 "Remove sections individually or clear all at once",
                 "Copy results to clipboard for easy sharing"
+            }
+        };
+    }
+
+    private static HelpTopic GetTrimAngleCalculatorHelp()
+    {
+        return new HelpTopic
+        {
+            Title = "Trim Angle Calculator",
+            IconGlyph = "📐",
+            IconFontFamily = "Segoe UI Emoji",
+            Summary = "Calculate compound miter saw angles for cutting trim, crown molding, baseboards, chair rail, and door/window casing. Handles flat ceilings, vaulted/cathedral ceilings, inside and outside corners at any angle.",
+            ExpectedInputs = new List<string>
+            {
+                "Trim Type: Crown Molding (flat/vaulted), Baseboard/Chair Rail, Casing/Door Trim",
+                "Spring Angle: 38° (standard 52/38) or 45° (45/45) for crown molding",
+                "Corner Angle: Wall corner angle in degrees (default 90°)",
+                "Corner Type: Inside or Outside corner",
+                "Vault Angle: Ceiling pitch from horizontal (for vaulted ceilings only)"
+            },
+            Shortcuts = new List<ShortcutItem>
+            {
+                new("F1", "Show this help")
+            },
+            Examples = new List<ExampleItem>
+            {
+                new("Crown 38° spring, 90° inside corner", "Miter: 31.62°, Bevel: 33.86°", "Standard crown molding"),
+                new("Crown 45° spring, 90° inside corner", "Miter: 35.26°, Bevel: 30.00°", "45/45 crown molding"),
+                new("Baseboard, 90° inside corner", "Miter: 45°, Bevel: 0°", "Standard baseboard"),
+                new("Crown 38° spring, 90° corner, 33.7° vault", "Wall + Peak angles calculated", "Vaulted ceiling (8/12 pitch)")
+            },
+            Tips = new List<string>
+            {
+                "Spring angle: The angle the crown sits against the wall (measured from wall surface)",
+                "Standard crown: 38° spring (52/38 label on back), most common",
+                "45° crown: Equal spring angle (45/45 label on back)",
+                "Nested method: For 90° corners, place crown upside-down against fence, miter at 45°, no bevel needed",
+                "Flat method: Crown lies flat on saw table, requires both miter and bevel angles",
+                "For inside baseboard corners: Consider a coped joint for tighter fit on irregular walls",
+                "Cope: Cut one piece square, miter the other at 45°, then trace and cut the profile with a coping saw",
+                "Vaulted ceilings: Measure pitch with a digital angle finder or calculate from rise/run",
+                "Common vault pitches: 4/12 = 18.4°, 6/12 = 26.6°, 8/12 = 33.7°, 12/12 = 45°",
+                "Always test-fit with scrap pieces before cutting your trim material",
+                "Outside corners: Long point measurement is on the visible face",
+                "Inside corners: Long point measurement is on the wall/hidden side",
+                "Door/window casing: Standard frames use 45° miters; measure if frame is not square"
             }
         };
     }
